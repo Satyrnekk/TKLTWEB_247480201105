@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Cap nhat khach hang</title>
+</head>
+<body>
+
+    <h2>CAP NHAT KHACH HANG</h2>
+
+    <form action="UpdateKhachhang.php" method="post">
+
+        Ma khach hang:
+        <input type="text" name="makh" required>
+        <br><br>
+
+        Ten khach hang:
+        <input type="text" name="tenkh" required>
+        <br><br>
+
+        Nam sinh:
+        <input type="number" name="namsinh" required>
+        <br><br>
+
+        Dien thoai:
+        <input type="text" name="dienthoai" required>
+        <br><br>
+
+        Dia chi:
+        <input type="text" name="diachi" required>
+        <br><br>
+
+        <input type="submit" value="Cap nhat">
+        <input type="reset" value="Nhap lai">
+
+    </form>
+
+</body>
+</html>
+
+
+
+<?php
+include "Connection.php";
+
+// Lay du lieu tu form
+$makh = $_POST['makh'];
+$tenkh = $_POST['tenkh'];
+$namsinh = $_POST['namsinh'];
+$dienthoai = $_POST['dienthoai'];
+$diachi = $_POST['diachi'];
+
+// Cau lenh cap nhat
+$sql = "UPDATE khachhang SET
+tenkh = '$tenkh',
+namsinh = '$namsinh',
+dienthoai = '$dienthoai',
+diachi = '$diachi'
+WHERE makh = '$makh'";
+
+// Thuc hien cap nhat
+if (mysqli_query($conn, $sql)) {
+
+    if (mysqli_affected_rows($conn) > 0) {
+        echo "Cap nhat thanh cong";
+    } else {
+        echo "Khong tim thay ma khach hang hoac du lieu khong thay doi";
+    }
+
+} else {
+    echo "Cap nhat that bai: " . mysqli_error($conn);
+}
+
+mysqli_close($conn);
+?>
+
+<br>
+<a href="UpdateKhachhang.html">Quay lai</a>
+
+
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Xoa khach hang</title>
+</head>
+<body>
+
+    <h2>XOA KHACH HANG</h2>
+
+    <form action="DeleteKhachhang.php" method="post">
+
+        Ma khach hang:
+        <input type="text" name="makh" required>
+        <br><br>
+
+        <input type="submit" value="Xoa">
+        <input type="reset" value="Nhap lai">
+
+    </form>
+
+</body>
+</html>
+
+
+<?php
+include "Connection.php";
+
+// Lay ma khach hang
+$makh = $_POST['makh'];
+
+// Cau lenh xoa
+$sql = "DELETE FROM khachhang WHERE makh = '$makh'";
+
+// Thuc hien xoa
+if (mysqli_query($conn, $sql)) {
+
+    if (mysqli_affected_rows($conn) > 0) {
+        echo "Xoa khach hang thanh cong";
+    } else {
+        echo "Khong tim thay ma khach hang";
+    }
+
+} else {
+    echo "Xoa that bai: " . mysqli_error($conn);
+}
+
+mysqli_close($conn);
+?>
+
+<br>
+<a href="DeleteKhachhang.html">Quay lai</a>
+
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tim kiem hoa don</title>
+</head>
+<body>
+
+    <h2>TIM KIEM HOA DON</h2>
+
+    <form action="SearchHoadon.php" method="post">
+
+        Ma khach hang:
+        <input type="text" name="makh" required>
+        <br><br>
+
+        <input type="submit" value="Tim kiem">
+        <input type="reset" value="Nhap lai">
+
+    </form>
+
+</body>
+</html>
+
+
+<?php
+include "Connection.php";
+
+$makh = $_POST['makh'];
+
+$sql = "SELECT * FROM hoadon WHERE makh = '$makh'";
+
+$result = mysqli_query($conn, $sql);
+
+if ($result) {
+
+    if (mysqli_num_rows($result) > 0) {
+
+        echo "<h2>DANH SACH HOA DON</h2>";
+
+        echo "<table border='1'>";
+        echo "<tr>
+                <th>Ma hoa don</th>
+                <th>Ma khach hang</th>
+                <th>Ma hang</th>
+                <th>So luong</th>
+                <th>Thanh tien</th>
+              </tr>";
+
+        while ($row = mysqli_fetch_assoc($result)) {
+            echo "<tr>";
+            echo "<td>" . $row['mahd'] . "</td>";
+            echo "<td>" . $row['makh'] . "</td>";
+            echo "<td>" . $row['mahang'] . "</td>";
+            echo "<td>" . $row['soluong'] . "</td>";
+            echo "<td>" . $row['thanhtien'] . "</td>";
+            echo "</tr>";
+        }
+
+        echo "</table>";
+
+    } else {
+        echo "Khong tim thay hoa don";
+    }
+
+} else {
+    echo "Tim kiem that bai: " . mysqli_error($conn);
+}
+
+mysqli_close($conn);
+?>
+
+<br>
+<a href="SearchHoadon.html">Quay lai</a>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Them hoa don</title>
+</head>
+<body>
+
+<h2>NHAP THONG TIN HOA DON</h2>
+
+<form action="InsertHoadon.php" method="post">
+
+    Ma hoa don:
+    <input type="text" name="mahd">
+    <br><br>
+
+    Ma khach hang:
+    <input type="text" name="makh">
+    <br><br>
+
+    Ma hang:
+    <input type="text" name="mahang">
+    <br><br>
+
+    So luong:
+    <input type="number" name="soluong">
+    <br><br>
+
+    Thanh tien:
+    <input type="number" name="thanhtien">
+    <br><br>
+
+    <input type="submit" value="Them">
+    <input type="reset" value="Nhap lai">
+
+</form>
+
+</body>
+</html>\
+
+
+
+
+
+
+<?php
+include "Connection.php";
+
+// Lay du lieu
+$mahd = $_POST['mahd'];
+$makh = $_POST['makh'];
+$mahang = $_POST['mahang'];
+$soluong = $_POST['soluong'];
+$thanhtien = $_POST['thanhtien'];
+
+// Them hoa don
+$sql = "INSERT INTO hoadon
+(mahd, makh, mahang, soluong, thanhtien)
+VALUES ('$mahd', '$makh', '$mahang', '$soluong', '$thanhtien')";
+
+if (mysqli_query($conn, $sql)) {
+    echo "Them hoa don thanh cong";
+}
+else {
+    echo "Them that bai: " . mysqli_error($conn);
+}
+
+mysqli_close($conn);
+?>
+
+<br>
+<a href="InsertHoadon.html">Quay lai</a>
+
+
+
+
+
+
