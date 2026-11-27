@@ -282,6 +282,94 @@ mysqli_close($conn);
 <br>
 <a href="InsertHoadon.html">Quay lai</a>
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sach du lieu</title>
+</head>
+<body>
+
+    <h2>NHAP DU LIEU CAN LIET KE</h2>
+
+    <form action="List.php" method="post">
+
+        Chon du lieu:
+        <br><br>
+
+        <select name="bang" size="4">
+            <option value="hanghoa">Hang hoa</option>
+            <option value="khachhang">Khach hang</option>
+            <option value="nhasanxuat">Nha san xuat</option>
+            <option value="hoadon">Hoa don</option>
+        </select>
+
+        <br><br>
+
+        <input type="submit" value="In du lieu">
+
+    </form>
+
+</body>
+</html>
+
+<?php
+include "Connection.php";
+
+$bang = $_POST['bang'];
+
+// Kiem tra bang duoc chon
+if ($bang == "hanghoa" || $bang == "khachhang" ||
+    $bang == "nhasanxuat" || $bang == "hoadon") {
+
+    $sql = "SELECT * FROM $bang";
+    $result = mysqli_query($conn, $sql);
+
+    if ($result) {
+
+        echo "<h2>DANH SACH " . strtoupper($bang) . "</h2>";
+
+        echo "<table border='1'>";
+        
+        // Hien thi ten cot
+        echo "<tr>";
+        while ($field = mysqli_fetch_field($result)) {
+            echo "<th>" . $field->name . "</th>";
+        }
+        echo "</tr>";
+
+        // Hien thi du lieu
+        $dem = 0;
+
+        while ($row = mysqli_fetch_assoc($result)) {
+            echo "<tr>";
+
+            foreach ($row as $value) {
+                echo "<td>" . htmlspecialchars((string)$value) . "</td>";
+            }
+
+            echo "</tr>";
+            $dem++;
+        }
+
+        echo "</table>";
+
+        echo "<p>Danh sach gom co " . $dem . " dong du lieu.</p>";
+
+    } else {
+        echo "Liet ke that bai: " . mysqli_error($conn);
+    }
+
+} else {
+    echo "Du lieu khong hop le";
+}
+
+mysqli_close($conn);
+?>
+
+<br>
+<a href="List.html">Quay lai</a>
+
 
 
 
